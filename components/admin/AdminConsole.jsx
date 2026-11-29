@@ -26,6 +26,7 @@ import {
   Type,
   UserRound,
   RotateCcw,
+  History,
 } from "lucide-react";
 
 import OverviewTab from "./OverviewTab";
@@ -39,6 +40,7 @@ import EnquiriesTab from "./EnquiriesTab";
 import ReviewsTab from "./ReviewsTab";
 import ShippingSettingsTab from "./ShippingSettingsTab";
 import ReturnsTab from "./ReturnsTab";
+import AuditLogsTab from "./AuditLogsTab";
 
 const NAV_ITEMS = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
@@ -51,7 +53,8 @@ const NAV_ITEMS = [
   { id: "offers", label: "Promotional Offers", icon: Sparkles },
   { id: "enquiries", label: "Customer Inquiries", icon: FileText },
   { id: "reviews", label: "Reviews Moderation", icon: Star },
-  { id: "shipping", label: "Shipping & COD", icon: Settings },
+  { id: "shipping", label: "Shipping & Logistics", icon: Settings },
+  { id: "audit-logs", label: "Audit & Activity Logs", icon: History },
 ];
 
 export default function AdminConsole() {
@@ -379,6 +382,7 @@ export default function AdminConsole() {
             {activeTab === "enquiries" && <EnquiriesTab />}
             {activeTab === "reviews" && <ReviewsTab />}
             {activeTab === "shipping" && <ShippingSettingsTab />}
+            {activeTab === "audit-logs" && <AuditLogsTab />}
           </div>
         </main>
       </div>

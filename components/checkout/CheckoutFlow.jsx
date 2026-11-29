@@ -26,6 +26,8 @@ import {
   Check,
   Sparkles,
   Phone,
+  RefreshCw,
+  Calendar,
 } from "lucide-react";
 
 const INDIAN_STATES = [
@@ -815,20 +817,96 @@ export default function CheckoutFlow() {
                 </section>
 
                 {selectedAddressId && (
-                  <div className="rounded-2xl border border-ink/10 bg-white/80 p-4 text-xs space-y-1.5">
-                    <p className="font-semibold text-pine-950">Address shipping quote</p>
-                    {quoteLoading ? <p className="text-ink/60">Getting delivery price…</p> : quoteError ? (
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-rose-700">{quoteError}</p>
-                        <button type="button" onClick={() => setQuoteRefreshKey((key) => key + 1)} className="inline-flex items-center gap-1 rounded-lg border border-pine-900/15 px-2.5 py-1 text-xs font-semibold text-pine-900 hover:bg-pine-900/5">
-                          <Truck className="h-3.5 w-3.5" /> Refresh quote
-                        </button>
+                  <div className="rounded-2xl border border-gold/25 bg-gradient-to-br from-white via-cream-paper/60 to-amber-50/30 p-4 sm:p-5 shadow-xs transition-all">
+                    {/* Header Row */}
+                    <div className="flex items-center justify-between pb-3 border-b border-ink/8">
+                      <div className="flex items-center gap-2.5">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gold/15 text-pine-900">
+                          <Truck className="h-4 w-4 text-gold-deep" />
+                        </div>
+                        <div>
+                          <p className="text-xs font-bold uppercase tracking-wider text-pine-950">
+                            Delivery Shipping
+                          </p>
+                          <p className="text-[11px] text-ink/50">
+                            Calculated for your selected address
+                          </p>
+                        </div>
                       </div>
-                    ) : shippingQuote ? (
-                      <p className="text-ink/70">{shippingQuote.freeShipping ? "Free shipping" : rupees(shippingQuote.shippingPaise)}{shippingQuote.courierName ? ` · ${shippingQuote.courierName}` : ""}{shippingQuote.estimatedDelivery ? ` · Est. ${shippingQuote.estimatedDelivery}` : ""}</p>
-                    ) : <p className="text-ink/60">Select an address to see shipping.</p>}
-                    {!quoteLoading && <button type="button" className="font-semibold text-pine-900 underline" onClick={() => setCartData((current) => current ? { ...current } : current)}>Refresh quote</button>}
-                    <p className="text-[10px] text-ink/45">This is a preview. The server confirms shipping again when you place the order.</p>
+
+                      {!quoteLoading && (
+                        <button
+                          type="button"
+                          onClick={() => setQuoteRefreshKey((key) => key + 1)}
+                          className="inline-flex items-center gap-1 rounded-lg border border-ink/10 bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-pine-900 hover:bg-gold/10 hover:border-gold/30 transition-colors shadow-2xs"
+                          title="Recalculate shipping rate"
+                        >
+                          <RefreshCw className="h-3 w-3" />
+                          <span>Refresh</span>
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Main Quote Content */}
+                    <div className="pt-3">
+                      {quoteLoading ? (
+                        <div className="flex items-center gap-2.5 py-1 text-xs text-ink/60">
+                          <Loader2 className="h-4 w-4 animate-spin text-gold-deep" />
+                          <span>Calculating delivery charge…</span>
+                        </div>
+                      ) : quoteError ? (
+                        <div className="rounded-xl border border-rose-200 bg-rose-50/80 p-3 text-xs text-rose-800 space-y-2">
+                          <div className="flex items-start gap-2">
+                            <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 mt-0.5" />
+                            <p className="flex-1">{quoteError}</p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setQuoteRefreshKey((key) => key + 1)}
+                            className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-rose-700 transition-colors"
+                          >
+                            <RefreshCw className="h-3 w-3" /> Retry calculation
+                          </button>
+                        </div>
+                      ) : shippingQuote ? (
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <div className="space-y-0.5">
+                            <div className="flex items-center gap-2">
+                              <span className="font-semibold text-xs text-pine-950">
+                                {shippingQuote.freeShipping ? "Free Standard Delivery" : "Standard Delivery"}
+                              </span>
+                              {shippingQuote.freeShipping && (
+                                <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 uppercase tracking-wide">
+                                  Free Shipping
+                                </span>
+                              )}
+                            </div>
+                            {shippingQuote.estimatedDelivery && (
+                              <div className="flex items-center gap-1 text-[11px] text-ink/60">
+                                <Calendar className="h-3 w-3 text-gold-deep" />
+                                <span>Estimated by {shippingQuote.estimatedDelivery}</span>
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="text-right">
+                            <span className="font-display text-base font-bold text-pine-950">
+                              {shippingQuote.freeShipping ? "FREE" : rupees(shippingQuote.shippingPaise)}
+                            </span>
+                          </div>
+                        </div>
+                      ) : (
+                        <p className="text-xs text-ink/60">
+                          Select a destination address to calculate delivery charge.
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Subtle footer guarantee note */}
+                    <div className="mt-3 pt-2.5 border-t border-ink/5 flex items-center justify-between text-[10px] text-ink/40">
+                      <span>✓ Secure door-to-door delivery</span>
+                      <span>Verified at order placement</span>
+                    </div>
                   </div>
                 )}
 

@@ -387,9 +387,9 @@ export default function Navbar() {
             </Link>
           ))}
 
-          <div className="border-t border-gold/20 pt-3">
+          <div className="w-full border-t border-gold/20 pt-4">
             {user ? (
-              <div className="overflow-hidden rounded-3xl border border-pine-900/10 bg-white shadow-lg shadow-pine-950/5">
+              <div className="w-full overflow-hidden rounded-3xl border border-pine-900/10 bg-white text-left shadow-lg shadow-pine-950/5">
                 <div className="flex items-center gap-3 bg-gradient-to-r from-pine-900 to-pine-800 px-4 py-4 text-white">
                   <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10 font-display text-lg font-semibold text-gold-light">
                     {user.name ? user.name.charAt(0).toUpperCase() : "U"}
@@ -460,18 +460,18 @@ export default function Navbar() {
                 </div>
               </div>
             ) : (
-              <div className="flex gap-2">
+              <div className="mx-auto flex w-full max-w-xs gap-3">
                 <Link
                   href="/login"
                   onClick={() => setOpen(false)}
-                  className="flex-1 rounded-full bg-pine-900 py-2.5 text-center text-xs font-semibold text-cream"
+                  className="flex-1 whitespace-nowrap rounded-full bg-pine-900 px-5 py-2.5 text-center text-xs font-semibold text-cream shadow-sm transition-colors hover:bg-pine-800"
                 >
                   Sign In
                 </Link>
                 <Link
                   href="/signup"
                   onClick={() => setOpen(false)}
-                  className="flex-1 rounded-full border border-gold/60 bg-cream-paper py-2.5 text-center text-xs font-semibold text-pine-950"
+                  className="flex-1 whitespace-nowrap rounded-full border border-gold/60 bg-cream-paper px-5 py-2.5 text-center text-xs font-semibold text-pine-950 transition-colors hover:bg-gold/10"
                 >
                   Create Account
                 </Link>
