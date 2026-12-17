@@ -21,7 +21,8 @@ function CardAddButton({ onClick, loading, done, disabled }) {
       disabled={disabled || loading || done}
       className={`
         relative flex items-center justify-center gap-1.5 overflow-hidden rounded-full
-        px-4 py-2 text-xs font-semibold transition-all duration-300 flex-shrink-0
+        h-10 min-w-[156px] px-5 text-xs font-semibold transition-all duration-300 flex-shrink-0
+        sm:min-w-[184px] sm:px-6 sm:text-sm
         ${
           done
             ? "bg-emerald-600 text-white"
@@ -37,11 +38,11 @@ function CardAddButton({ onClick, loading, done, disabled }) {
         <span className="absolute inset-0 translate-x-[-100%] skew-x-[-8deg] bg-white/10 transition-transform duration-500 group-hover/card:translate-x-[110%]" />
       )}
       {loading ? (
-        <><Loader2 className="h-3.5 w-3.5 animate-spin" /><span>Adding…</span></>
+        <><Loader2 className="h-4 w-4 animate-spin" /><span>Adding…</span></>
       ) : done ? (
-        <><Check className="h-3.5 w-3.5 stroke-[2.5]" /><span>Added!</span></>
+        <><Check className="h-4 w-4 stroke-[2.5]" /><span>Added!</span></>
       ) : (
-        <><ShoppingBag className="h-3.5 w-3.5" /><span>Add to Bag</span></>
+        <><ShoppingBag className="h-4 w-4" /><span>Add to Bag</span></>
       )}
     </button>
   );

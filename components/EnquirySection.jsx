@@ -374,10 +374,10 @@ function ContactReveal() {
     <div
       onClick={(e) => e.stopPropagation()}
       onKeyDown={(e) => e.stopPropagation()}
-      className="flex min-h-full w-full flex-col bg-cream px-4 pb-6 pt-12 sm:px-8 sm:py-8 lg:px-10 lg:py-12"
+      className="flex h-full min-h-0 w-full flex-col overflow-y-auto bg-cream px-4 pb-5 pt-20 sm:px-8 sm:pb-6 sm:pt-24 lg:px-10"
     >
-      <div className="mx-auto grid w-full max-w-6xl gap-6 sm:gap-8 sm:mt-8 lg:grid-cols-2 lg:gap-12">
-        <div className="sm:mt-20">
+      <div className="mx-auto my-auto grid w-full max-w-6xl gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-12">
+        <div>
           <p className="text-xs uppercase tracking-[0.3em] text-gold-deep">— Contact Us —</p>
           <h2 className="mt-2 sm:mt-3 font-display text-2xl leading-tight text-pine-900 sm:text-3xl lg:text-4xl">
             Get in <span className="italic text-gold-deep">Touch.</span>
@@ -387,11 +387,11 @@ function ContactReveal() {
             distributor, retailer, or business partner, our team is here to
             assist you.
           </p>
-          <div className="mt-4 sm:mt-8">
+          <div className="mt-4 sm:mt-6">
             <ContactInfo />
           </div>
         </div>
-        <EnquiryForm />
+        <EnquiryForm compact />
       </div>
     </div>
   );
@@ -418,11 +418,7 @@ export default function EnquirySection() {
         randomness={0.12}
         fade
         aspectRatio="auto"
-        className={`cursor-pointer focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 transition-[min-height] duration-500 ${
-          open
-            ? "min-h-[1500px] sm:min-h-[1200px] lg:min-h-[900px]"
-            : "min-h-[580px] sm:min-h-[640px] lg:min-h-[700px]"
-        }`}
+        className="h-[100svh] min-h-[100svh] cursor-pointer focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2"
       />
     </section>
   );

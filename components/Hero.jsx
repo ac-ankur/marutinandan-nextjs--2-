@@ -32,46 +32,43 @@ export default function Hero() {
   const rootRef = useRef(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ delay: 0.3, defaults: { ease: "power3.out" } });
-      tl.fromTo(".hero-eyebrow", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 })
-        .fromTo(".hero-tagline", { opacity: 0 }, { opacity: 1, duration: 0.7 }, "-=0.4")
-        .fromTo(".hero-line", { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.1 }, "-=0.5")
-        .fromTo(".hero-swash", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.7, ease: "power2.out" }, "-=0.3")
-        .fromTo(".hero-copy", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, "-=0.4")
-        .fromTo(".hero-cta", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.08 }, "-=0.4")
-        .fromTo(
-          ".hero-blob",
-          { scale: 0.85, opacity: 0 },
-          { scale: 1, opacity: 1, duration: 1, ease: "back.out(1.4)" },
-          "-=0.6"
-        )
-        .fromTo(".hero-ring", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.9 }, "-=0.9")
-        .fromTo(
-          ".hero-branch",
-          { strokeDasharray: "1000 1000", strokeDashoffset: "1000", opacity: 0 },
-          { strokeDasharray: "1000 1000", strokeDashoffset: "0", opacity: 1, duration: 1.1, ease: "power2.inOut" },
-          "-=0.6"
-        )
-        .fromTo(".hero-leaf-drift", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.12 }, "-=0.5")
-        .fromTo(".hero-chip", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, stagger: 0.15, ease: "back.out(1.6)" }, "-=0.5")
-        .fromTo(".hero-vertical-tag", { opacity: 0 }, { opacity: 1, duration: 0.8 }, "-=0.4")
-        .fromTo(".hero-transition-leaf", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.06 }, "-=0.3")
-        .fromTo(".hero-stat", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.08 }, "-=0.1");
+    const root = rootRef.current;
+    if (!root) return;
 
-      gsap.to(".hero-ring", { rotate: 360, duration: 50, ease: "none", repeat: -1 });
-      gsap.to(".hero-leaf-spin", { rotate: 360, duration: 22, ease: "none", repeat: -1 });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
+
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ delay: 0.12, defaults: { ease: "power3.out" } });
+      tl.fromTo(".hero-eyebrow", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55 })
+        .fromTo(".hero-line", { yPercent: 110 }, { yPercent: 0, duration: 0.75, stagger: 0.1 }, "-=0.3")
+        .fromTo(".hero-swash", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.55, ease: "power2.out" }, "-=0.25")
+        .fromTo(".hero-copy", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55 }, "-=0.25")
+        .fromTo(".hero-cta", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.08 }, "-=0.25")
+        .fromTo(".hero-photo-halo", { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.9 }, 0.1)
+        .fromTo(".hero-photo-frame", { y: 24, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.95 }, 0.16)
+        .fromTo(".hero-photo-image", { scale: 1.12 }, { scale: 1, duration: 1.2, ease: "power2.out" }, 0.16)
+        .fromTo(".hero-ring", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.8 }, 0.24)
+        .fromTo(".hero-branch", { strokeDasharray: "1000 1000", strokeDashoffset: "1000", opacity: 0 }, { strokeDasharray: "1000 1000", strokeDashoffset: "0", opacity: 1, duration: 0.9, ease: "power2.inOut" }, 0.5)
+        .fromTo(".hero-chip", { y: 10, scale: 0.96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, stagger: 0.1, ease: "back.out(1.4)" }, 0.72)
+        .fromTo(".hero-leaf-drift", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.1 }, 0.8)
+        .fromTo(".hero-transition-leaf", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.06 }, 1)
+        .fromTo(".hero-stat", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.07 }, 1.12);
+
+      gsap.to(".hero-ring", { rotate: 360, duration: 80, ease: "none", repeat: -1 });
+      gsap.to(".hero-photo-image", { scale: 1.035, duration: 8, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 1.5 });
 
       gsap.to(".hero-chip-float", {
-        y: -10,
-        duration: 2.6,
+        y: -6,
+        duration: 3.2,
         yoyo: true,
         repeat: -1,
         ease: "sine.inOut",
-        stagger: 0.4,
+        stagger: 0.35,
       });
 
-      gsap.to(".hero-leaf-sway", {
+      gsap.to(".hero-transition-leaf.hero-leaf-sway", {
         rotate: 6,
         transformOrigin: "top center",
         duration: 3.2,
@@ -81,15 +78,33 @@ export default function Hero() {
         stagger: 0.5,
       });
 
-      const onMove = (e) => {
-        const { innerWidth, innerHeight } = window;
-        const relX = (e.clientX / innerWidth - 0.5) * 2;
-        const relY = (e.clientY / innerHeight - 0.5) * 2;
-        gsap.to(".hero-blob", { x: relX * 8, y: relY * 6, duration: 0.8, ease: "power2.out" });
-        gsap.to(".hero-glow", { x: relX * -18, y: relY * -12, duration: 1.2, ease: "power2.out" });
-      };
-      rootRef.current.addEventListener("mousemove", onMove);
-      return () => rootRef.current?.removeEventListener("mousemove", onMove);
+      if (canHover) {
+        const movePhotoX = gsap.quickTo(".hero-photo-frame", "x", { duration: 0.8, ease: "power2.out" });
+        const movePhotoY = gsap.quickTo(".hero-photo-frame", "y", { duration: 0.8, ease: "power2.out" });
+        const moveGlowX = gsap.quickTo(".hero-glow", "x", { duration: 1.1, ease: "power2.out" });
+        const moveGlowY = gsap.quickTo(".hero-glow", "y", { duration: 1.1, ease: "power2.out" });
+        const onMove = (event) => {
+          const bounds = root.getBoundingClientRect();
+          const relX = (event.clientX - bounds.left) / bounds.width - 0.5;
+          const relY = (event.clientY - bounds.top) / bounds.height - 0.5;
+          movePhotoX(relX * 8);
+          movePhotoY(relY * 6);
+          moveGlowX(relX * -18);
+          moveGlowY(relY * -12);
+        };
+        const onLeave = () => {
+          movePhotoX(0);
+          movePhotoY(0);
+          moveGlowX(0);
+          moveGlowY(0);
+        };
+        root.addEventListener("pointermove", onMove);
+        root.addEventListener("pointerleave", onLeave);
+        return () => {
+          root.removeEventListener("pointermove", onMove);
+          root.removeEventListener("pointerleave", onLeave);
+        };
+      }
     }, rootRef);
 
     return () => ctx.revert();
@@ -171,16 +186,16 @@ export default function Hero() {
 
           <div className="hero-ring absolute inset-[-4%] rounded-full border border-dashed border-gold-deep/35" />
 
-          <div className="hero-blob absolute inset-0 bg-[#DCE9D8] [border-radius:62%_38%_55%_45%/55%_45%_55%_45%]" />
+          <div className="hero-photo-halo absolute inset-0 bg-[#DCE9D8] [border-radius:62%_38%_55%_45%/55%_45%_55%_45%]" />
 
-          <div className="hero-blob absolute inset-[6%] overflow-hidden [border-radius:58%_42%_50%_50%/50%_50%_50%_50%] shadow-[0_30px_70px_-25px_rgba(21,56,38,0.4)]">
+          <div className="hero-photo-frame absolute inset-[6%] overflow-hidden [border-radius:58%_42%_50%_50%/50%_50%_50%_50%] shadow-[0_30px_70px_-25px_rgba(21,56,38,0.4)]">
             <Image
               src="/images/hero-bg.jpg"
               alt="Mustard field in golden bloom"
               fill
               priority
               sizes="(max-width: 1024px) 440px, 500px"
-              className="object-cover [filter:saturate(1.15)_contrast(1.03)]"
+              className="hero-photo-image object-cover [filter:saturate(1.15)_contrast(1.03)]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-pine-900/25 via-transparent to-transparent" />
           </div>

@@ -218,7 +218,7 @@ export default function SignupForm() {
     <div className="relative mx-auto w-full max-w-5xl">
       <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
         {/* Left Side: Brand Story & Heritage Card */}
-        <div className="flex flex-col justify-between rounded-3xl bg-pine-950 p-8 sm:p-10 text-cream shadow-xl lg:col-span-5 relative overflow-hidden">
+        <div className="order-2 lg:order-1 flex flex-col justify-between rounded-3xl bg-pine-950 p-8 sm:p-10 text-cream shadow-xl lg:col-span-5 relative overflow-hidden">
           {/* Subtle decorative background glow */}
           <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gold/15 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-pine-800/40 blur-3xl" />
@@ -275,7 +275,7 @@ export default function SignupForm() {
         </div>
 
         {/* Right Side: Registration Form */}
-        <div className="rounded-3xl border border-gold/25 bg-cream-paper p-7 sm:p-10 shadow-[0_25px_70px_-25px_rgba(21,56,38,0.25)] lg:col-span-7">
+        <div className="order-1 lg:order-2 rounded-3xl border border-gold/25 bg-cream-paper p-7 sm:p-10 shadow-[0_25px_70px_-25px_rgba(21,56,38,0.25)] lg:col-span-7">
           <div className="mb-1">
 
             <h1 className="mt-1 font-display text-3xl font-medium text-pine-950 sm:text-4xl">

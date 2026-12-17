@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import SafeImage, { getStaticFallback } from "@/components/SafeImage";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
@@ -10,6 +9,7 @@ import { rupees, formatApiError } from "@/lib/api";
 import {
   X,
   ShoppingBag,
+  Droplet,
   Plus,
   Minus,
   Trash2,
@@ -19,12 +19,11 @@ import {
   CheckCircle2,
   AlertCircle,
   AlertTriangle,
-  Sparkles,
 } from "lucide-react";
 
 export default function CartDrawer() {
   const router = useRouter();
-  const { user, isAuthenticated } = useAuth();
+  const { isAuthenticated } = useAuth();
   const {
     cart,
     itemCount,
@@ -174,7 +173,7 @@ export default function CartDrawer() {
       {/* Backdrop */}
       <div
         onClick={closeCart}
-        className={`fixed inset-0 z-50 bg-pine-950/60 backdrop-blur-xs transition-opacity duration-300 ${
+        className={`fixed inset-0 z-50 bg-pine-950/50 backdrop-blur-sm transition-opacity duration-300 ${
           isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
         aria-hidden="true"
@@ -183,19 +182,24 @@ export default function CartDrawer() {
       {/* Slide-over Drawer Panel */}
       <div
         data-lenis-prevent
-        className={`fixed inset-y-0 right-0 z-[60] flex h-full max-h-screen w-full max-w-md flex-col bg-white shadow-2xl transition-transform duration-300 ease-out sm:border-l sm:border-ink/10 ${
-          isOpen ? "translate-x-0" : "translate-x-full pointer-events-none"
+        aria-hidden={!isOpen}
+        className={`fixed inset-y-0 right-0 z-[60] flex h-full max-h-screen w-full max-w-md flex-col overflow-hidden bg-cream-paper shadow-2xl transition-all duration-300 ease-out sm:inset-y-3 sm:right-3 sm:h-[calc(100%-1.5rem)] sm:rounded-3xl sm:border sm:border-gold/20 ${
+          isOpen
+            ? "translate-x-0 opacity-100 visible pointer-events-auto"
+            : "translate-x-[calc(100%+2rem)] opacity-0 invisible pointer-events-none"
         }`}
       >
         {/* Drawer Header */}
-        <div className="flex-shrink-0 flex items-center justify-between border-b border-ink/10 px-5 py-4 sm:px-6">
-          <div className="flex items-center gap-2">
-            <ShoppingBag className="h-5 w-5 text-pine-900" />
-            <h2 className="font-display text-lg font-bold text-pine-900">
+        <div className="flex flex-shrink-0 items-center justify-between border-b border-pine-900/10 bg-cream-paper/95 px-5 py-4 backdrop-blur sm:px-6">
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gold/15 text-pine-800">
+              <ShoppingBag className="h-5 w-5" />
+            </span>
+            <h2 id="cart-drawer-title" className="font-display text-xl font-bold text-pine-900">
               Shopping Bag
             </h2>
             {itemCount > 0 && (
-              <span className="rounded-full bg-gold/20 px-2 py-0.5 text-xs font-bold text-gold-deep">
+              <span className="rounded-full bg-pine-900 px-2.5 py-1 text-[11px] font-semibold text-cream">
                 {itemCount}
               </span>
             )}
@@ -204,16 +208,16 @@ export default function CartDrawer() {
           <button
             type="button"
             onClick={closeCart}
-            className="rounded-full p-1.5 text-ink/40 hover:bg-ink/5 hover:text-ink transition-colors"
+            className="rounded-full border border-pine-900/10 bg-white p-2 text-ink/50 transition-colors hover:border-gold/50 hover:bg-gold/10 hover:text-pine-900"
             aria-label="Close cart drawer"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Free Delivery Goal Tracker */}
         {itemCount > 0 && freeShippingThreshold > 0 && Number.isInteger(remainingForFreeShipping) ? (
-          <div className="flex-shrink-0 border-b border-ink/10 bg-cream/70 px-5 py-3 sm:px-6">
+          <div className="flex-shrink-0 border-b border-pine-900/10 bg-white/70 px-5 py-3 sm:px-6">
             <div className="flex items-center justify-between text-xs font-medium">
               <span className="flex items-center gap-1.5 text-pine-900">
                 <Truck className="h-3.5 w-3.5 text-gold-deep" />
@@ -237,7 +241,7 @@ export default function CartDrawer() {
             </div>
           </div>
         ) : itemCount > 0 ? (
-          <div className="flex-shrink-0 border-b border-ink/10 bg-cream/70 px-5 py-3 text-xs text-ink/60 sm:px-6">
+          <div className="flex-shrink-0 border-b border-pine-900/10 bg-white/70 px-5 py-3 text-xs text-ink/60 sm:px-6">
             Delivery fee is calculated after you choose a delivery address.
           </div>
         ) : null}
@@ -293,17 +297,27 @@ export default function CartDrawer() {
         {/* Cart Items List */}
         <div
           data-lenis-prevent
-          className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-4 divide-y divide-ink/10 sm:px-6 cart-drawer-scroll"
+          className="cart-drawer-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain bg-cream px-4 py-4 sm:px-5"
         >
           {items.length === 0 ? (
-            <div className="flex h-full flex-col items-center justify-center py-12 text-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-cream-paper border border-ink/10 text-ink/30 mb-4 shadow-inner">
-                <ShoppingBag className="h-8 w-8 text-gold-deep" />
+            <div className="flex h-full flex-col items-center justify-center px-5 py-10 text-center">
+              <div className="relative mb-7 flex h-28 w-28 items-center justify-center">
+                <span className="absolute inset-0 rounded-full bg-gold/10" />
+                <span className="absolute inset-2 rounded-full border border-dashed border-gold/45" />
+                <span className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-gold/20 bg-cream-paper text-gold-deep shadow-[0_12px_30px_-18px_rgba(169,124,28,0.65)]">
+                  <ShoppingBag className="h-8 w-8" strokeWidth={1.6} />
+                </span>
+                <span className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border border-gold/20 bg-white text-gold-deep">
+                  <Droplet className="h-4 w-4" />
+                </span>
               </div>
-              <p className="font-display text-lg font-semibold text-pine-900">
-                Your bag is empty
+              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-deep">
+                A little room for goodness
               </p>
-              <p className="mt-1 text-xs text-ink/60 max-w-xs">
+              <h3 className="mt-2 font-display text-2xl font-semibold text-pine-900">
+                Your bag is empty
+              </h3>
+              <p className="mt-2 max-w-xs text-sm leading-relaxed text-ink/60">
                 Explore our pure cold-pressed mustard oils, freshly pressed in small batches.
               </p>
               <button
@@ -312,10 +326,14 @@ export default function CartDrawer() {
                   closeCart();
                   router.push("/products");
                 }}
-                className="mt-6 rounded-full bg-pine-800 px-6 py-2.5 text-xs font-semibold text-cream hover:bg-pine-900 shadow-sm transition-all hover:scale-[1.02]"
+                className="group mt-7 inline-flex items-center gap-2 rounded-2xl bg-pine-900 px-6 py-3 text-sm font-semibold text-cream shadow-[0_12px_24px_-14px_rgba(10,72,35,0.8)] transition-all hover:-translate-y-0.5 hover:bg-pine-800"
               >
                 Browse Products
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </button>
+              <p className="mt-8 border-t border-pine-900/10 pt-4 text-[10px] font-medium uppercase tracking-[0.16em] text-ink/45">
+                Black &amp; yellow mustard oil · 1L to 15L
+              </p>
             </div>
           ) : (
             items.map((item) => {
@@ -330,9 +348,9 @@ export default function CartDrawer() {
               const imgSrc = getStaticFallback(imageHint);
 
               return (
-                <div key={itemId} className="flex gap-4 py-4">
+                <div key={itemId} className="mb-3 flex gap-3 rounded-2xl border border-pine-900/10 bg-cream-paper p-3 shadow-[0_8px_24px_-20px_rgba(21,56,38,0.45)] last:mb-0">
                   {/* Thumbnail */}
-                  <div className="relative h-20 w-16 flex-shrink-0 overflow-hidden rounded-xl border border-ink/10 bg-cream-paper p-1">
+                  <div className="relative h-24 w-20 flex-shrink-0 overflow-hidden rounded-xl border border-gold/20 bg-white p-1">
                     <SafeImage
                       src={imgSrc}
                       alt={item.productName || "Product"}
@@ -347,7 +365,7 @@ export default function CartDrawer() {
                   <div className="flex flex-1 flex-col justify-between">
                     <div>
                       <div className="flex items-start justify-between gap-2">
-                        <h4 className="font-display text-sm font-bold text-pine-900 leading-tight">
+                        <h4 className="font-display text-sm font-bold leading-tight text-pine-900">
                           {item.productName}
                         </h4>
                         <button
@@ -363,7 +381,7 @@ export default function CartDrawer() {
 
                       <div className="flex items-center gap-2 mt-0.5">
                         <p className="text-[11px] text-ink/60">
-                          Pack: <span className="font-semibold text-slate-800">{item.variantLabel || item.sku}</span>
+                          Pack: <span className="font-semibold text-pine-800">{item.variantLabel || item.sku}</span>
                         </p>
                         {itemMaxStock[itemId] !== undefined && item.quantity >= itemMaxStock[itemId] && (
                           <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-800">
@@ -386,12 +404,12 @@ export default function CartDrawer() {
 
                     <div className="mt-2.5 flex items-center justify-between">
                       {/* Quantity Stepper */}
-                      <div className="flex items-center rounded-lg border border-ink/15 bg-cream/50 shadow-2xs">
+                      <div className="flex items-center rounded-full border border-pine-900/15 bg-white shadow-sm">
                         <button
                           type="button"
                           onClick={() => handleUpdateQuantity(itemId, item.quantity - 1)}
                           disabled={isItemBusy}
-                          className="flex h-7 w-7 items-center justify-center text-ink/70 hover:bg-cream hover:text-ink disabled:opacity-40"
+                          className="flex h-8 w-8 items-center justify-center rounded-full text-ink/70 transition-colors hover:bg-gold/15 hover:text-pine-900 disabled:opacity-40"
                         >
                           <Minus className="h-3 w-3" />
                         </button>
@@ -402,7 +420,7 @@ export default function CartDrawer() {
                           type="button"
                           onClick={() => handleUpdateQuantity(itemId, item.quantity + 1)}
                           disabled={isItemBusy || (itemMaxStock[itemId] !== undefined && item.quantity >= itemMaxStock[itemId])}
-                          className="flex h-7 w-7 items-center justify-center text-ink/70 hover:bg-cream hover:text-ink disabled:opacity-40"
+                          className="flex h-8 w-8 items-center justify-center rounded-full text-ink/70 transition-colors hover:bg-gold/15 hover:text-pine-900 disabled:opacity-40"
                           title={itemMaxStock[itemId] !== undefined && item.quantity >= itemMaxStock[itemId] ? `Maximum available in stock: ${itemMaxStock[itemId]}` : "Increase quantity"}
                         >
                           <Plus className="h-3 w-3" />
@@ -428,7 +446,7 @@ export default function CartDrawer() {
 
         {/* Footer & Order Summary */}
         {items.length > 0 && (
-          <div className="flex-shrink-0 border-t border-ink/10 bg-cream/40 p-5 space-y-4 sm:p-6">
+          <div className="flex-shrink-0 space-y-4 border-t border-pine-900/10 bg-cream-paper p-5 sm:p-6">
             {/* Coupon Promo Row */}
             {cart?.coupon ? (
               <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs">
@@ -455,13 +473,13 @@ export default function CartDrawer() {
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
                     placeholder="Enter coupon (e.g. FLAT50)"
-                    className="w-full rounded-xl border border-ink/20 bg-white py-1.5 pl-8 pr-3 text-xs text-ink/80 outline-none uppercase placeholder:normal-case focus:border-gold-deep"
+                    className="w-full rounded-xl border border-pine-900/15 bg-white py-2 pl-9 pr-3 text-xs text-ink/80 outline-none uppercase placeholder:normal-case focus:border-gold-deep"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={couponLoading || !couponCode.trim()}
-                  className="rounded-xl bg-pine-900 px-4 py-1.5 text-xs font-semibold text-cream hover:bg-pine-800 transition-colors disabled:opacity-40"
+                  className="rounded-xl bg-pine-900 px-4 py-2 text-xs font-semibold text-cream transition-colors hover:bg-pine-800 disabled:opacity-40"
                 >
                   Apply
                 </button>
@@ -502,7 +520,7 @@ export default function CartDrawer() {
                 </div>
               )}
 
-              <div className="border-t border-ink/10 pt-2 flex justify-between font-display text-base font-bold text-pine-900">
+              <div className="flex justify-between border-t border-pine-900/10 pt-2 font-display text-base font-bold text-pine-900">
                 <span>{shippingPaise == null ? "Total before delivery" : "Total Amount"}</span>
                 <span className="text-gold-deep text-lg">{rupees(totalPaise)}</span>
               </div>
@@ -513,7 +531,7 @@ export default function CartDrawer() {
               <button
                 type="button"
                 onClick={handleCheckoutClick}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-pine-800 py-3 text-sm font-semibold text-cream shadow-md transition-all hover:bg-pine-900 hover:scale-[1.01]"
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-pine-900 py-3 text-sm font-semibold text-cream shadow-[0_12px_26px_-16px_rgba(10,72,35,0.8)] transition-all hover:-translate-y-0.5 hover:bg-pine-800"
               >
                 <span>{isAuthenticated ? "Proceed to Checkout" : "Sign In & Checkout"}</span>
                 <ArrowRight className="h-4 w-4" />

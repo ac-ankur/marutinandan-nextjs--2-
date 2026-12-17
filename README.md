@@ -36,6 +36,11 @@ npm run build
 npm start
 ```
 
+When API-side reCAPTCHA v3 checks are enabled, set the matching Google site key
+as `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` in each frontend environment (and in the
+deployment platform). The frontend creates a fresh token for each protected
+authentication request. Keep the reCAPTCHA secret key on the API server only.
+
 Copy `.env.example` to `.env.local` and fill in values as needed:
 
 ```bash

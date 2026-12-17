@@ -126,25 +126,8 @@ export default function AdminLoginGate({ onLoggedIn }) {
             </button>
           </form>
 
-          {/* Quick Demo Credentials */}
-          <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-3">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-slate-700 flex items-center gap-1.5">
-                <Building2 className="h-3.5 w-3.5 text-emerald-600" />
-                <span>Default Credentials</span>
-              </span>
-              <button
-                type="button"
-                onClick={handleFillDemo}
-                className="text-[11px] font-bold text-emerald-700 hover:underline"
-              >
-                Auto-fill
-              </button>
-            </div>
-            <p className="mt-1 text-[11px] text-slate-600 font-mono">
-              admin@yugikafoods.com / ChangeMe@123
-            </p>
-          </div>
+        
+         
         </div>
       </div>
     </div>

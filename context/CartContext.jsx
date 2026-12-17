@@ -82,31 +82,44 @@ export function CartProvider({ children }) {
 
   // Auto-migrate guest cart to server cart when user logs in
   useEffect(() => {
-    if (isAuthenticated && !isMigratingRef.current) {
+    if (!isAuthenticated || isMigratingRef.current) return;
+
+    const guest = loadGuestCart();
+    if (!guest.items.length) return;
+
+    isMigratingRef.current = true;
+    (async () => {
+      let remainingItems = [...guest.items];
       try {
-        const guest = loadGuestCart();
-        if (guest && guest.items && guest.items.length > 0) {
-          isMigratingRef.current = true;
-          (async () => {
-            for (const item of guest.items) {
-              if (item.variantId) {
-                try {
-                  await cartApi.add(item.variantId, item.quantity || 1);
-                } catch (_) {}
-              }
-            }
-            try {
-              localStorage.removeItem(GUEST_CART_KEY);
-            } catch (_) {}
-            isMigratingRef.current = false;
-            refreshCart();
-          })();
+        for (const item of guest.items) {
+          if (!item.variantId) continue;
+
+          try {
+            await cartApi.add(item.variantId, item.quantity || 1);
+            remainingItems = remainingItems.filter((pendingItem) => pendingItem !== item);
+            saveGuestCart(recalculateGuestCart(remainingItems, guest.coupon));
+          } catch (err) {
+            console.error("Guest cart item migration failed:", err);
+          }
         }
-      } catch (_) {
+
+        if (remainingItems.length > 0) {
+          addToast(
+            `${remainingItems.length} cart item${remainingItems.length === 1 ? "" : "s"} couldn't be moved to your account. They're still saved in this browser; reload to retry.`,
+            "error",
+            7000
+          );
+        }
+
+        await refreshCart();
+      } catch (err) {
+        console.error("Guest cart migration failed:", err);
+        addToast("We couldn't finish moving your cart. Any unmoved items are still saved in this browser.", "error", 7000);
+      } finally {
         isMigratingRef.current = false;
       }
-    }
-  }, [isAuthenticated, loadGuestCart, refreshCart]);
+    })();
+  }, [isAuthenticated, loadGuestCart, refreshCart, saveGuestCart, addToast]);
 
   const openCart = useCallback(() => setIsOpen(true), []);
   const closeCart = useCallback(() => setIsOpen(false), []);
